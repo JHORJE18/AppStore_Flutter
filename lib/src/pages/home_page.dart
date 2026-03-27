@@ -13,23 +13,23 @@ class HomePage extends StatelessWidget {
         items: [
           BottomNavigationBarItem(
             icon: Icon(Icons.receipt),
-            title: Text('Hoy'),
+            label: 'Hoy',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.gamepad),
-            title: Text('Juegos'),
+            label: 'Juegos',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.apps),
-            title: Text('Apps'),
+            label: 'Apps',
           ),
           BottomNavigationBarItem(
-            icon: Icon(CupertinoIcons.game_controller_solid),
-            title: Text('Arcade'),
+            icon: Icon(CupertinoIcons.gamecontroller_fill),
+            label: 'Arcade',
           ),
           BottomNavigationBarItem(
             icon: Icon(CupertinoIcons.search),
-            title: Text('Buscar'),
+            label: 'Buscar',
           ),
         ],
       ),
@@ -58,6 +58,19 @@ class HomePage extends StatelessWidget {
     );
   }
 
+  String _getFechaFormateada() {
+    final now = DateTime.now();
+    const dias = [
+      'LUNES', 'MARTES', 'MIÉRCOLES', 'JUEVES',
+      'VIERNES', 'SÁBADO', 'DOMINGO'
+    ];
+    const meses = [
+      'ENERO', 'FEBRERO', 'MARZO', 'ABRIL', 'MAYO', 'JUNIO',
+      'JULIO', 'AGOSTO', 'SEPTIEMBRE', 'OCTUBRE', 'NOVIEMBRE', 'DICIEMBRE'
+    ];
+    return '${dias[now.weekday - 1]}, ${now.day} DE ${meses[now.month - 1]}';
+  }
+
   Widget _crearHeader() {
     final TextStyle date_style = new TextStyle(
         color: Color.fromRGBO(138, 138, 141, 1.0), fontSize: 16.0);
@@ -74,7 +87,7 @@ class HomePage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'JUEVES, 3 DE SEPTIEMBRE',
+                _getFechaFormateada(),
                 style: date_style,
               ),
               Spacer(),
@@ -92,8 +105,8 @@ class HomePage extends StatelessWidget {
   }
 
   List<Widget> _listadoCards() {
-    final List<RichCard> articulos = List<RichCard>();
-    final List<Widget> listCards = List<Widget>();
+    final List<RichCard> articulos = <RichCard>[];
+    final List<Widget> listCards = <Widget>[];
 
     // Generate List Articles cards
     articulos.add(RichCard(
@@ -101,7 +114,7 @@ class HomePage extends StatelessWidget {
         cardType: 0,
         titular: 'Conoce al desarrollador',
         titulo: 'Ayudar a escuchar',
-        imagenPrevia: 'https://source.unsplash.com/mp_FNJYcjBM/640x537',
+        imagenPrevia: 'https://picsum.photos/seed/hearing/640/537',
         subtitulo:
             'Chatable asiste a las personas con dificultades auditivas.'));
     articulos.add(RichCard(
@@ -109,15 +122,15 @@ class HomePage extends StatelessWidget {
         cardType: 2,
         titular: 'Juego del día',
         titulo: 'Resuelve extravagantes puzles',
-        videoPrevio: 'https://source.unsplash.com/1920x1080/?game,puzzle',
+        videoPrevio: 'https://picsum.photos/seed/puzzle/1920/1080',
         subtitulo:
-            'Haz combinaciones y sidfruta de la conmovedora historia de Arrog.'));
+            'Haz combinaciones y disfruta de la conmovedora historia de Arrog.'));
     articulos.add(RichCard(
         id_hero: 'card3',
         cardType: 0,
         titular: 'Destacado',
         titulo: '¿Quieres aprender a tocar el piano?',
-        imagenPrevia: 'https://source.unsplash.com/1920x1080/?piano',
+        imagenPrevia: 'https://picsum.photos/seed/piano/1920/1080',
         subtitulo: ''));
 
     for (var card in articulos) {
