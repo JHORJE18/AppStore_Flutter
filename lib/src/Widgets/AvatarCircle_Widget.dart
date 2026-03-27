@@ -6,7 +6,7 @@ class AvatarCircleWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return CircleAvatar(
       child: Icon(
-        CupertinoIcons.person_solid,
+        CupertinoIcons.person_fill,
         size: 35.0,
         color: Colors.black,
       ),

@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 class RichBigCardWidget extends StatelessWidget {
   final RichCard data;
 
-  RichBigCardWidget({@required this.data});
+  const RichBigCardWidget({required this.data, Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -13,23 +13,19 @@ class RichBigCardWidget extends StatelessWidget {
     switch (data.cardType) {
       case 0:
         return _createCardImageBig(data);
-        break;
       case 1:
         return _createCardListApps(data);
-        break;
       case 2:
         return _createCardVideoBig(data);
-        break;
       case 3:
         return _createCardAppBig(data);
-        break;
       default:
+        assert(false, 'cardType desconocido: ${data.cardType}');
         return Container(
           child: Center(
             child: Text('Card'),
           ),
         );
-        break;
     }
   }
 
@@ -51,10 +47,16 @@ class RichBigCardWidget extends StatelessWidget {
               child: Stack(
                 children: [
                   Image(
-                    image: NetworkImage(data.imagenPrevia),
+                    image: NetworkImage(data.imagenPrevia ?? ''),
                     height: double.infinity,
                     width: double.infinity,
                     fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) => Container(
+                      color: Colors.grey[300],
+                      child: const Center(
+                        child: Icon(Icons.broken_image, size: 64, color: Colors.grey),
+                      ),
+                    ),
                   ),
                   Container(
                     margin: EdgeInsets.all(15.0),
@@ -66,12 +68,12 @@ class RichBigCardWidget extends StatelessWidget {
                           style: data.titular_style,
                         ),
                         Text(
-                          data.titulo,
+                          data.titulo ?? '',
                           style: data.titulo_style_light,
                         ),
                         Spacer(),
                         Text(
-                          data.subtitulo,
+                          data.subtitulo ?? '',
                           style: data.subtitulo_style_light,
                         ),
                       ],
@@ -109,8 +111,15 @@ class RichBigCardWidget extends StatelessWidget {
                 Stack(
                   children: [
                     Image(
-                      image: NetworkImage(data.videoPrevio),
+                      image: NetworkImage(data.videoPrevio ?? ''),
                       fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) => Container(
+                        height: 200,
+                        color: Colors.grey[300],
+                        child: const Center(
+                          child: Icon(Icons.broken_image, size: 64, color: Colors.grey),
+                        ),
+                      ),
                     ),
                     Positioned(
                       width: 50.0,
@@ -141,7 +150,7 @@ class RichBigCardWidget extends StatelessWidget {
                         maxLines: 1,
                       ),
                       Text(
-                        data.titulo,
+                        data.titulo ?? '',
                         style: data.titulo_style_dark,
                         overflow: TextOverflow.ellipsis,
                         maxLines: 2,
@@ -150,7 +159,7 @@ class RichBigCardWidget extends StatelessWidget {
                         height: 5.0,
                       ),
                       Text(
-                        data.subtitulo,
+                        data.subtitulo ?? '',
                         style: data.subtitulo_style_grey,
                         overflow: TextOverflow.ellipsis,
                         maxLines: 2,
